@@ -3,7 +3,7 @@ import android.app.*;import android.content.*;import android.media.projection.*;
 public class MainActivity extends Activity {
     @Override public void onCreate(Bundle b){super.onCreate(b);LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setPadding(dp(24),dp(28),dp(24),dp(24));
         TextView title=new TextView(this);title.setText("Snap Overlay");title.setTextSize(32);title.setTextColor(0xff216c65);root.addView(title);
-        TextView desc=new TextView(this);desc.setText("ワンタップ撮影 / 高解像度合成\n\n撮影開始後、別のアプリへ移動してください。\n短押し: 撮影　ドラッグ: 移動　長押し: メニュー\n\n合成モードは画像全体を基準撮影し、拡大した各部分を撮影します。目標密度を満たした範囲が100%になれば1枚のPNGに書き出せます。\n\n画像: Pictures/SnapOverlay\nZIP: Download/SnapOverlay\n\n撮影許可は開始ごとに必要です。端末全体の共有を選択してください。撮影禁止画面は取得できません。");desc.setTextSize(16);desc.setPadding(0,dp(16),0,dp(24));root.addView(desc);
+        TextView desc=new TextView(this);desc.setText("ワンタップ撮影 / 高解像度合成 / 動画録画\n\n撮影開始後、別のアプリへ移動してください。\n短押し: 撮影　ドラッグ: 移動　長押し: メニュー\n動画モード: 短押しで録画開始、通知欄で録画停止（音声なし）\n\n合成モードは画像全体を基準撮影し、拡大した各部分を撮影します。目標密度を満たした範囲が100%になれば1枚のPNGに書き出せます。\n\n画像: Pictures/SnapOverlay\n動画: Movies/SnapOverlay\nZIP: Download/SnapOverlay\n\n撮影許可は開始ごとに必要です。端末全体の共有を選択してください。撮影禁止画面は取得できません。");desc.setTextSize(16);desc.setPadding(0,dp(16),0,dp(24));root.addView(desc);
         Button start=new Button(this);start.setText("撮影を開始");start.setOnClickListener(v->startCapture());root.addView(start);Button stop=new Button(this);stop.setText("撮影を終了");stop.setOnClickListener(v->stopService(new Intent(this,CaptureService.class)));root.addView(stop);
         ScrollView scroll=new ScrollView(this);scroll.addView(root);setContentView(scroll);}
     int dp(int v){return Math.round(v*getResources().getDisplayMetrics().density);}
